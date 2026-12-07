@@ -256,56 +256,19 @@ AI emails are drafts. A store manager must review them before sending.
 4. Architecture diagram
 Here is the technical architecture you can use in your project documentation or explain during a viva.
 
-<img width="1214" height="1600" alt="1000146719 (1)" src="https://github.com/user-attachments/assets/d14b71e8-9bc9-4326-acf1-5eb61f2df6a2" />
-[fwd.zip](https://github.com/user-attachments/files/35971352/fwd.zip)
-<img width="1196" height="3192" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/dc3c3244-e200-4c70-90f6-1fa1162de589" />
+<img width="1196" height="3192" alt="ar" src="https://github.com/user-attachments/assets/02d6a9bd-4786-4c0f-ab16-ee7d47009e79" />
+
 5. Trade-offs of your customized choices
-Since some of your choices are blank, I recommend the following defaults. These preserve your assignment's requirements and your existing implementation.
 Choice 1: Dataset source
-
-
-
-
-
-
-
-
-
-
 Direct CSV upload
 Recommended
 Manager uploads the inventory file directly.
 
-
-
-
-
-
-
-
-
-
-
-
 Kaggle dataset
-
 Public data, but may need cleaning and column mapping.
 
-
-
-
-
-
-
-
-
-
-
-
 Synthetic generated dataset
-
 Easy to control edge cases and demonstrate functionality.
-
 
 
 Recommendation: Keep direct CSV upload as the input method and use your existing 80-row sample dataset. Confirm whether its original data source is synthetic or public.
@@ -318,14 +281,11 @@ Choice 3: LLM provider and model
 Option	Advantage	Trade-off
 Groq	Already integrated	Model availability and API limits
 Other providers	Alternative model choices	Requires changing integration
-
-Recommended
- Keep Groq. Keep the exact model already configured in your working application rather than changing providers or introducing another model.
-
 The model identifier needs to be checked in your app.py.
+
 Choice 4: Task split
 Recommended
- Python + AI hybrid approach.
+Python + AI hybrid approach.
 Task	Owner
 Data validation	Python
 Reorder calculation	Pandas
@@ -340,17 +300,15 @@ Method	Advantage	Disadvantage
 Pandas groupby()	Simple, accurate supplier grouping	Requires a supplier column
 Embeddings + clustering	Useful for grouping unstructured text	More complexity and unnecessary here
 LLM grouping	Flexible text interpretation	Risk of incorrect supplier assignment
-
-Recommended
- Pandas groupby("supplier").
-
 There is no requirement for machine-learning clustering in this project.
+
 Choice 6: Result split format
 Recommended output:
 1. One master reorder table containing all flagged products.
 2. One email JSON object per supplier.
 3. One downloadable reorder CSV.
 Trade-off: A separate table for every supplier is possible, but a master table plus supplier-specific emails is simpler and matches the assignment.
+
 Choice 7: Frontend and tools
 Recommended
  Keep your existing stack.
@@ -360,10 +318,11 @@ Recommended
 - Groq SDK
 - python-dotenv
 No React, Node.js, database or additional framework is required.
+
 Choice 8: Privacy step
 Recommendation: Send only the necessary inventory columns and flagged rows to Groq.
-
 A username-removal regex is not necessary unless usernames or other personal identifiers actually appear in the dataset. The assignment requires avoiding real personal or confidential data.
+
 Choice 9: Deployment
 Recommended
  Streamlit Community Cloud.
