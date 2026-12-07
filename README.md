@@ -45,7 +45,7 @@ D. Outputs
 - AI-generated priority summary.
 - Downloadable reorder CSV.
 
-  E. Mandatory rules
+E. Mandatory rules
 Assignment compliance
 [ ] CSV must be uploaded using Streamlit file uploader.
 [ ] Validate required columns and reject empty or invalid files.
@@ -93,11 +93,14 @@ There are four important details the assignment does not fully define:
 
 3. System design
 A. Overall architecture and data flow
+
 Think of your application as six stages:
 <img width="558" height="488" alt="design" src="https://github.com/user-attachments/assets/5252a558-4d1a-4574-af02-4c5c2db505c9" />
 
 Step-by-step explanation
+
 Step	What happens
+
 1	Manager uploads inventory.csv.
 2	Streamlit reads the file and displays a preview.
 3	Pandas validates columns and data types.
