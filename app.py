@@ -258,7 +258,7 @@ with st.sidebar:
     )
     model_name = st.text_input(
         "Groq model",
-        value=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        value=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         help="Uses the model name configured in your Groq account.",
     )
     st.caption("The API key is read from .env locally or Streamlit app Secrets.")
